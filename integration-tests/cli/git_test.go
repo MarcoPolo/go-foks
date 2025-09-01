@@ -5,6 +5,7 @@ package cli
 
 import (
 	"fmt"
+	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -359,10 +360,14 @@ func TestIssue187(t *testing.T) {
 	sr.Git(t, "push", "-u", "origin", "dev")
 
 	sr2 := gte.NewScratchRepo(t)
-	sr2.Git(t, "clone", sr.Origin())
+	sr2.Git(t, "clone", sr.Origin(), ".")
+	err := sr2.ReadFileWithErr("a", "11111")
+	require.Error(t, err)
+	require.IsType(t, &fs.PathError{}, err)
 
 	sr3 := gte.NewScratchRepo(t)
-	sr3.Git(t, "clone", "-b", "dev", sr.Origin())
+	sr3.Git(t, "clone", "-b", "dev", sr.Origin(), ".")
+	sr3.ReadFile(t, "a", "11111")
 }
 
 func TestGitForcePush(t *testing.T) {
