@@ -111,9 +111,9 @@ func (s *StandupCmd) CobraConfig() *cobra.Command {
 	ret := &cobra.Command{
 		Use:   "standup",
 		Short: "Standup a new stand-alone FOKS server",
-		Long: `Standup a new stand-alone FOKS server from scratch. Will create and initialize 
+		Long: `Standup a new stand-alone FOKS server from scratch. Will create and initialize
 databases, make keys, configurations etc. Subsequent restarts of the server can use simply
-docker-compose up`,
+docker compose up`,
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
@@ -1852,7 +1852,7 @@ func (e *StandupEng) run(m shared.MetaContext) (err error) {
 	}
 	m.Infow("setup successful")
 	fmt.Printf("✉️  Invite code: %s\n", e.inviteCode)
-	fmt.Printf("🫡 Success! Run `docker-compose up` to start your FOKS server\n")
+	fmt.Printf("🫡 Success! Run `docker compose up` to start your FOKS server\n")
 	return nil
 }
 
